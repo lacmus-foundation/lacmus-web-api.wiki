@@ -1,4 +1,3 @@
 - home
 - identity-api
-- file-api
 - predict-api

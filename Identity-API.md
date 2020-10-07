@@ -53,10 +53,6 @@ Identity API - представляет собой сервис реализую
       "sur_name": null,
       "email": "gosha20777@live.ru",
       "password": "P@ssw0rd",
-      "team": {
-          "id": "3745576a-06f4-11eb-9d06-10e7c6e703cx",
-          "name": "Lacmus Foundation"
-      },
       "roles": ["admin", "user"]
   }
   ```
@@ -82,12 +78,8 @@ Identity API - представляет собой сервис реализую
       "last_name": "Perevozchikov",
       "sur_name": null,
       "email": "gosha20777@live.ru",
-      "team": {
-          "id": "3745576a-06f4-11eb-9d06-10e7c6e703cx",
-          "name": "Lacmus Foundation"
-      },
       "roles": ["admin", "user"],
-      "files_backet": "3745576a-06f4-11eb-9d06-10e7c6e703cx",
+      "projects": [ "3745576a-06f4-11eb-9d06-10e7c6e703cx" ],
       "active_tasks": [
           "3745576a-06f4-11eb-9d06-10e7c6e703cx",
           "3745576a-06f4-11eb-9d06-10e7c6e703cy"
@@ -98,7 +90,7 @@ Identity API - представляет собой сервис реализую
       ]
   }
   ```
-
+  
 - `PUT` /user/{uuid}
 
   - *request*
@@ -108,11 +100,11 @@ Identity API - представляет собой сервис реализую
       "first_name": "Georgy",
       "last_name": "Perevozchikov",
       "sur_name": "pavlovich",
-      "password": "P@ssw0rd2"
-      "team": {
-          "id": "3745576a-06f4-11eb-9d06-qqqqqqqqqqq",
-          "name": "Liza Alert"
-      },
+      "password": "P@ssw0rd2",
+      "projects": [ 
+          "3745576a-06f4-11eb-9d06-10e7c6e703cx",
+          "3745576a-06f4-11eb-9d06-10e7c6e703cy"
+          ],
       "roles": ["root", "admin", "user"]
   }
   ```
@@ -134,94 +126,6 @@ Identity API - представляет собой сервис реализую
       "status": "user removed"
   }
   ```
-
-- `GET` /tesms?page=0&count=50
-
-  - *response*
-
-  ```json
-  {
-  	"max_page": 0,
-		"teams": [
-  		"team-uuid-1",
-  		"team-uuid-2",
-  		....
-  		"team-uuni-N"
-  	]
-  }
-  ```
-  
-- `POST` /team
-
-  - *request*
-
-  ```json
-  {
-  	"name": "Lacmus Foundation",
-      "users": [
-          "user-uuid-1",
-          "user-uuid-2"
-      ]
-  }
-  ```
-
-  - *response*
-
-  ```json
-  {
-      "id": "3745576a-06f4-11eb-9d06-10e7c6e703cb",
-      "status": "team created"
-  }
-  ```
-
-- `GET` /team/{uuid}
-
-  - *response*
-
-  ```json
-  {
-  	"name": "Lacmus Foundation",
-      "users": [
-          "user-uuid-1",
-          "user-uuid-2"
-      ]
-  }
-  ```
-
-- `PUT` /team/{uuid}
-
-  - *request*
-
-  ```json
-  {
-  	"name": "Liza Alert",
-      "users": [
-          "user-uuid-1",
-          "user-uuid-2",
-          "user-uuid-3"
-      ]
-  }
-  ```
-
-  - *response*
-
-  ```json
-  {
-      "id": "3745576a-06f4-11eb-9d06-10e7c6e703cb",
-      "status": "team created"
-  }
-  ```
-
-  
-- `DELETE` /team/{uuid}
-
-   - *response*
-
-   ```json
-   { 
-       "status": "team removed"
-   }
-   ```
 
 - `POST` /access_token
 
