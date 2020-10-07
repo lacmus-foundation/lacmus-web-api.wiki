@@ -188,6 +188,7 @@ Identity API - представляет собой сервис реализую
 
    ```
    - /root:
+        - read-me.txt
    	- /project-id-1:
    		- file1.jpg
    		- file2.jpg
@@ -212,7 +213,6 @@ Identity API - представляет собой сервис реализую
    				- file10.jpg
    				- file10.error.txt
    		- /description:
-   			- read-me.txt
    			- description.txt
    	- /project-id-2:
    	...
